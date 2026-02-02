@@ -1,59 +1,33 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core'; // Añadimos OnInit e inject (Pág 11-12)
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-
 import { IEvent } from '../../../interfaces/i-event';
-
 import { EventFilterPipe } from '../event-filter-pipe';
-
+import { EventoItemComponent } from '../evento-item/evento-item';
+import { EventoAdd } from '../evento-add/evento-add';
+import { EventoService } from '../services/evento';
 @Component({
   selector: 'app-events-show',
   standalone: true,
-  imports: [CommonModule, FormsModule, EventFilterPipe],
+  imports: [CommonModule, FormsModule, EventFilterPipe, EventoItemComponent, EventoAdd],
   templateUrl: './events-show.html',
   styleUrl: './events-show.css'
 })
-export class EventsShowComponent {
+export class EventsShowComponent implements OnInit {
   search: string = '';
 
-  newEvent: IEvent = {
-    title: '',
-    description: '',
-    image: '',
-    price: 0,
-    date: ''
-  };
-
-  events: IEvent[] = [
-    {
-      title: 'Evento con tigre',
-      image: '/tigre.jpg',
-      date: '2024-03-15',
-      description: 'Descripción del primer evento.',
-      price: 23.95
-    },
-    {
-      title: 'Evento de paisaje',
-      image: '/paisaje.jpg',
-      date: '2024-04-20',
-      description: 'Otro evento de prueba.',
-      price: 15.50
-    }
-  ];
-
-
-  addEvent() {
-    this.events.push({ ...this.newEvent });
-    this.newEvent = { title: '', description: '', image: '', price: 0, date: '' };
+  events: IEvent[] = [];
+  private eventoService = inject(EventoService);
+  ngOnInit() {
+    this.events = this.eventoService.getEventos();
   }
 
-  changeImage(fileInput: HTMLInputElement) {
-    if (!fileInput.files || fileInput.files.length === 0) { return; }
-    const reader: FileReader = new FileReader();
-    reader.readAsDataURL(fileInput.files[0]);
-    reader.addEventListener('loadend', e => {
-      this.newEvent.image = reader.result as string;
-    });
+  borrarEvento(evento: IEvent) {
+    this.events = this.events.filter(e => e !== evento);
+  }
+
+  addEvent(nuevoEvento: IEvent) {
+    this.events = [...this.events, nuevoEvento];
   }
 
   orderDate() {

@@ -1,4 +1,6 @@
 <div class="container">
+    <evento-add (eventAdded)="addEvent($event)"></evento-add>
+
     <nav class="navbar navbar-light bg-light mb-3 p-3">
         <form class="form-inline d-flex w-100">
             <input class="form-control" type="text" [(ngModel)]="search" name="search" placeholder="Filtrar">
@@ -8,19 +10,11 @@
     <div class="row">
         @for (event of events | eventFilter:search; track event.title) {
             <div class="col-6 mt-4">
-                <div class="card">
-                    <img class="card-img-top" [src]="event.image" alt="{{event.title}}">
-
-                    <div class="card-body">
-                        <h4 class="card-title">{{ event.title | titlecase }}</h4>
-                        <p class="card-text" [innerText]="event.description"></p>
-                    </div>
-
-                    <div class="card-footer text-muted">
-                        {{ event.date | date:'dd/MM/y' }}
-                        <span class="float-right">{{ event.price | currency:'EUR':'symbol' }}</span>
-                    </div>
-                </div>
+                <evento-item
+                    class="card"
+                    [evento]="event"
+                    (deleteEvent)="borrarEvento(event)">
+                </evento-item>
             </div>
         } @empty {
             <h3>No hay eventos disponibles</h3>

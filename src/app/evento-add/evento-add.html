@@ -1,0 +1,10 @@
+<form (ngSubmit)="enviarEvento()" class="mb-4">
+  <input type="text" [(ngModel)]="newEvent.title" name="title" placeholder="Título" class="form-control mb-2">
+  <input type="text" [(ngModel)]="newEvent.description" name="description" placeholder="Descripción" class="form-control mb-2">
+  <input type="date" [(ngModel)]="newEvent.date" name="date" class="form-control mb-2">
+  <input type="number" [(ngModel)]="newEvent.price" name="price" class="form-control mb-2">
+
+  <input type="file" #fileInput (change)="changeImage(fileInput)" class="form-control mb-2">
+
+  <button type="submit" class="btn btn-primary">Añadir Evento</button>
+</form>

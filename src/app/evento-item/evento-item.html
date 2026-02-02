@@ -1,0 +1,9 @@
+<img [src]="evento.image" class="card-img-top" alt="Evento">
+
+<div class="card-body">
+  <h5 class="card-title">{{ evento.name }}</h5>
+  <p class="card-text">{{ evento.description }}</p>
+  <p class="card-text"><small class="text-muted">{{ evento.date }}</small></p>
+
+  <button class="btn btn-danger" (click)="borrarClick()">Delete</button>
+</div>
